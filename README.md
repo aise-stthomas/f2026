@@ -31,7 +31,7 @@ an HTTP API. No cloud, container, or distributed-systems background required.
 | Lecture | About seventy minutes, with a break. |
 | Design studio | Design in pairs, then review as a group against the rubric. |
 | Lab | Read-and-run, finishable in the hour, independent of the projects. |
-| Homework | Ten multiple-choice questions on the studio and the lab, due before the next block. |
+| Quiz | Ten multiple-choice questions on the studio and the lab, due before the next block. |
 
 ## Schedule
 
@@ -147,13 +147,12 @@ project's own repository holds its `PROJECT.md`, which is the source of truth.
 
 | Component | Weight |
 |---|---|
-| Weekly homework | 10% |
+| Weekly quizzes | 20% |
 | Projects (3) | 40% |
 | Checkpoint exam (Week 7) | 20% |
-| Final exam (Week 12) | 15% |
-| To be announced | 15% |
+| Final exam (Week 12) | 20% |
 
 The fourth project and the demo and defense are cancelled. The three projects share the
-40%. How the demo's 15% is reassigned will be announced.
+40%.
 
 Policies on late work, AI tools, collaboration, and cost are in the [syllabus](syllabus.md).

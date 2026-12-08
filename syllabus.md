@@ -95,7 +95,7 @@ A 3-hour block, hybrid, built for people who worked all day:
 | 0:10–1:20 | **Lecture** (~70 min, with a break) |
 | 1:20–2:00 | **Design Studio** — build a design in pairs, then review it as a group against the rubric |
 | 2:00–3:00 | **Lab** — read-and-run, finishable in the hour, independent of the projects |
-| after | **Homework** — 10 multiple-choice questions, ~20 minutes, on the studio scenario and the lab. Assigned after the block; due before the next one. |
+| after | **Quiz** — 10 multiple-choice questions, ~20 minutes, on the studio scenario and the lab. Assigned after the block; due before the next one. |
 
 **Labs and projects are different things.** Labs are in-class, one per week, tuned to
 that week's lecture, and independent of each other — you read well-commented code, run
@@ -410,17 +410,16 @@ Tuesday, December 15. Covers the whole course. The
 
 | Component | Weight | Notes |
 |---|---|---|
-| Weekly homework | 10% | 10 multiple-choice questions, ~20 minutes, assigned after each block and due before the next: applied questions on the studio scenario plus 2–3 that can only be answered by having done the lab. Deliberately quick; you get the full week because you have lives. Lowest score dropped. |
+| Weekly quizzes | 20% | 10 multiple-choice questions, ~20 minutes, assigned after each block and due before the next: applied questions on the studio scenario plus 2–3 that can only be answered by having done the lab. Deliberately quick; you get the full week because you have lives. Lowest score dropped. |
 | Projects (3) | 40% | Shared by the three projects. Pairs. |
 | Checkpoint exam | 20% | Week 7, in the block. |
-| Final exam | 15% | Week 12, Tuesday, December 15. |
-| To be announced | 15% | Was the demo and defense. |
+| Final exam | 20% | Week 12, Tuesday, December 15. |
 
 The fourth project and the demo and defense are cancelled. The three projects share the
-40%. How the demo's 15% is reassigned will be announced.
+40%.
 
 Labs and studios are not graded directly — there is no TA, and grading them would be
-theater. The weekly homework verifies both.
+theater. The weekly quizzes verify both.
 
 ### Projects, briefly
 
@@ -458,7 +457,7 @@ project depends on them; the rest are take-what-you-need.
 professionals with jobs and families, and things happen. If you need time, say so —
 before the deadline where possible — and you will get it; no explanation required. The
 only thing that is not fine is silence: unrequested late work loses 10% per started
-week. The weekly homework already has a full week; the dropped lowest score absorbs a
+week. Each weekly quiz already has a full week; the dropped lowest score absorbs a
 missed one.
 
 **AI tools.** Encouraged — genuinely — on every lab and project. Not permitted on the
