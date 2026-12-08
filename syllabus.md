@@ -401,7 +401,7 @@ trifecta*; Reddy & Gujral, *EchoLeak*; Brave on prompt injection in Comet.
 
 ### Week 12 — Final exam
 
-Covers the whole course. The
+Tuesday, December 15. Covers the whole course. The
 [review questions](lectures/week-11/final-review.pdf) are practice for it.
 
 ---
@@ -413,7 +413,7 @@ Covers the whole course. The
 | Weekly homework | 10% | 10 multiple-choice questions, ~20 minutes, assigned after each block and due before the next: applied questions on the studio scenario plus 2–3 that can only be answered by having done the lab. Deliberately quick; you get the full week because you have lives. Lowest score dropped. |
 | Projects (3) | 40% | Shared by the three projects. Pairs. |
 | Checkpoint exam | 20% | Week 7, in the block. |
-| Final exam | 15% | Week 12. |
+| Final exam | 15% | Week 12, Tuesday, December 15. |
 | To be announced | 15% | Was the demo and defense. |
 
 The fourth project and the demo and defense are cancelled. The three projects share the
