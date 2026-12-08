@@ -1,7 +1,7 @@
 # AI Systems Engineering
 ### University of St. Thomas · Fall 2026
 
-**Instructor:** Jim Howard · **Format:** one 3-hour block per week, hybrid, 14 weeks ·
+**Instructor:** Jim Howard · **Format:** one 3-hour block per week, hybrid ·
 **Day, time, and room:** to be announced
 
 [Schedule](#schedule) · [Reading](#reading) · [Syllabus](syllabus.md) · [Supplemental material](supplemental/) ·
@@ -13,10 +13,9 @@ Most AI projects fail somewhere between the demo and the second month in product
 Not because the model was bad, but because the system around it was built on
 assumptions that classic software engineering takes for granted and AI systems violate.
 
-This course is about the system, not the model. You will measure, ship, make agentic,
-break, secure, and operate one live system over the semester, a support-ticket triage
-and resolution agent, replacing its parts with your own as the course teaches them. You
-will also learn to design an AI system out loud, under time pressure, against an
+This course is about the system, not the model. You will measure, ship and
+make agentic one live system over the semester, a support-ticket triage and resolution
+agent, replacing its parts with your own as the course teaches them. You will also learn to design an AI system out loud, under time pressure, against an
 explicit rubric. Every topic has to answer one question: *what is different about this
 because there is a model in the loop?*
 
@@ -46,12 +45,10 @@ an HTTP API. No cloud, container, or distributed-systems background required.
 | 6 | Tue, Oct 27 | How you build a retrieval-grounded assistant | [slides](lectures/week-06/slides.pdf) | [Design the airline's disruption assistant](lectures/week-06/studio.pdf) · [answers](lectures/week-06/studio-answers.pdf) | [Build the runbook index](https://github.com/aise-stthomas/build-the-runbook-index/blob/main/LAB.md) | [reading](#reading-week-6) | P2 continues. |
 | 7 | Tue, Nov 3 | Midterm: checkpoint exam and project clinic | | | | | P2 due. P3 assigned. |
 | 8 | Tue, Nov 10 | How you build an agentic chatbot, part 1: the loop | [slides](lectures/week-08/slides.pdf) | [Design the refund agent](lectures/week-08/studio.pdf) · [answers](lectures/week-08/studio-answers.pdf) | [Trace the loop](https://github.com/aise-stthomas/trace-the-loop/blob/main/LAB.md) | [reading](#reading-week-8) | |
-| 9 | Tue, Nov 17 | How you build an agentic chatbot, part 2: state and orchestration | [slides](lectures/week-09/slides.pdf) | [Design the expense audit agent](lectures/week-09/studio.pdf) | [Build a coding agent](https://github.com/aise-stthomas/build-a-coding-agent/blob/main/LAB.md) | [reading](#reading-week-9) | |
+| 9 | Tue, Nov 17 | How you build an agentic chatbot, part 2: tool servers, long runs, and a coding agent | [slides](lectures/week-09/slides.pdf) | [Design the expense audit agent](lectures/week-09/studio.pdf) | [Build a coding agent](https://github.com/aise-stthomas/build-a-coding-agent/blob/main/LAB.md) | [reading](#reading-week-9) | |
 | 10 | | How you measure an agent | [slides](lectures/week-10/slides.pdf) | [Measure the build-fixing agent](lectures/week-10/studio.pdf) | [Measure the coding agent](https://github.com/aise-stthomas/measure-the-coding-agent/blob/main/LAB.md) | [reading](#reading-week-10) | |
-| 11 | | The agentic chatbot under attack: security, safety, and another vendor's agent | | | | [reading](#reading-week-11) | P3 due. P4 assigned. |
-| 12 | | Operating a live AI system | | | | [reading](#reading-week-12) | |
-| 13 | | Your own model: fine-tuning, serving, and when it pays | | | | | P4 due. Repository tagged. |
-| 14 | | Demos and final | | | | | |
+| 11 | | AI safety, and agents beyond chatbots | [slides](lectures/week-11/slides.pdf) | [Design the insurance claims system](lectures/week-11/studio.pdf) · [final review questions](lectures/week-11/final-review.pdf) | [Red team the coding agent](https://github.com/aise-stthomas/red-team-the-coding-agent/blob/main/LAB.md) | [reading](#reading-week-11) | P3 due. |
+| 12 | | Final exam | | | | | |
 
 ## Reading
 
@@ -102,7 +99,7 @@ before it. The course book's chapters are listed in the syllabus.
 - Anthropic, *Building Effective Agents*
 - a provider's tool-use API, read as a wire format
 
-### Week 9 — How you build an agentic chatbot, part 2: state and orchestration
+### Week 9 — How you build an agentic chatbot, part 2: tool servers, long runs, and a coding agent
 {: #reading-week-9 }
 
 - Anthropic, *How we built our multi-agent research system* (2025) ([anthropic.com](https://www.anthropic.com/engineering/multi-agent-research-system))
@@ -114,16 +111,12 @@ before it. The course book's chapters are listed in the syllabus.
 - Cursor, *Reward hacking is swamping model intelligence gains* (2026) ([cursor.com](https://cursor.com/blog/reward-hacking-coding-benchmarks))
 - Yao et al., *τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains* (2024) ([arxiv.org](https://arxiv.org/abs/2406.12045))
 
-### Week 11 — The agentic chatbot under attack, and another vendor's agent
+### Week 11 — AI safety, and agents beyond chatbots
 {: #reading-week-11 }
 
-- Willison on prompt injection and the lethal trifecta
-- OWASP Top 10 for LLM Applications
-
-### Week 12 — Operating a live AI system
-{: #reading-week-12 }
-
-- Google SRE Book, *Monitoring Distributed Systems*
+- Willison, *The lethal trifecta for AI agents* (2025) ([simonwillison.net](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/))
+- Reddy & Gujral, *EchoLeak* (2025) ([arXiv 2509.10540](https://arxiv.org/abs/2509.10540))
+- Brave, *Agentic Browser Security: Indirect Prompt Injection in Perplexity Comet* (2025) ([brave.com](https://brave.com/blog/comet-prompt-injection/))
 
 ## Supplemental material
 
@@ -138,8 +131,8 @@ before it. The course book's chapters are listed in the syllabus.
 
 ## Projects
 
-Four cumulative pair projects. The first measures one model call; the scaffolded system
-arrives with the second, and each project after that replaces one part of it. Each
+Three cumulative pair projects. The first measures one model call, the second ships it as
+a service, and the third turns it into an agent. Each
 ships with the reference solution to the previous one. Specifications are in the
 [projects document](https://aise-stthomas.github.io/projects) on the course site; each
 project's own repository holds its `PROJECT.md`, which is the source of truth.
@@ -148,17 +141,19 @@ project's own repository holds its `PROJECT.md`, which is the source of truth.
 |---|---|---|---|
 | [P1 — Measure it](https://github.com/aise-stthomas/measure-it) | Wk 2 | Wk 4 | An evaluation harness for the triage step: a golden set with slices, scorers, a judge you validated, the noise floor, one question answered with evidence, and the blind-spot register |
 | [P2 — Ship it](https://github.com/aise-stthomas/ship-it) | Wk 5 | Wk 7 | The triage service behind a public API, every inference in a DynamoDB table, and your harness run against the live service on three datasets |
-| P3 — Make it act | Wk 8 | Wk 11 | Your own agent loop and orchestrator over the capability server |
-| P4 — Break it, run it | Wk 11 | Wk 13 | Hardening after the red team, SLOs, tracing, the game-day postmortem |
+| [P3 — Make it act](https://github.com/aise-stthomas/make-it-act) | Wk 8 | Wk 11 | A refund agent on its own tool servers: the payments server, the agent loop, and the orchestrator that keeps its runs |
 
 ## Assessment
 
 | Component | Weight |
 |---|---|
 | Weekly homework | 10% |
-| Projects (4) | 40% |
-| Checkpoint exam (Week 8) | 20% |
-| Final exam (Week 14) | 15% |
-| Demo and defense (Week 14) | 15% |
+| Projects (3) | 40% |
+| Checkpoint exam (Week 7) | 20% |
+| Final exam (Week 12) | 15% |
+| To be announced | 15% |
+
+The fourth project and the demo and defense are cancelled. The three projects share the
+40%. How the demo's 15% is reassigned will be announced.
 
 Policies on late work, AI tools, collaboration, and cost are in the [syllabus](syllabus.md).

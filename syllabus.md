@@ -14,8 +14,7 @@ component is stochastic rather than merely buggy, when the specification lives i
 rather than code, when the system decays without anyone editing it, and when the
 component takes actions in the world on your behalf.
 
-You will measure, ship, make agentic, break, secure, and operate one live system over
-the semester — a support-ticket triage and resolution agent — replacing its parts with
+You will measure, ship and make agentic one live system over the semester — a support-ticket triage and resolution agent — replacing its parts with
 your own as the course teaches them. You will also learn to design an AI system out
 loud, under time pressure, against an explicit rubric: the skill a design review
 demands, and the one a design interview measures.
@@ -83,8 +82,8 @@ for each step are published in [rubric.md](https://aise-stthomas.github.io/rubri
 | 3 | **Metrics** — business metric → online proxy → offline metric, plus guardrails | Weeks 2–3, 6 |
 | 4 | **Data** — sources, labels, freshness, privacy, feedback loop | Week 4 |
 | 5 | **High-level architecture** — components, data flow, where the model lives, sync vs async | Weeks 3–6, one archetype a week |
-| 6 | **Deep dive** — retrieval and ranking, the agent loop, the integration layer | Weeks 5–6, 8–10 |
-| 7 | **Failure, scale & operations** — what breaks, monitoring, drift, rollout, cost at scale | Weeks 11–12 |
+| 6 | **Deep dive** — retrieval and ranking, the agent loop, the integration layer | Weeks 5–6, 8–11 |
+| 7 | **Failure, scale & operations** — what breaks, monitoring, drift, rollout, cost at scale | Weeks 9–11 |
 
 ## Weekly structure
 
@@ -104,21 +103,14 @@ it, and poke at it. Projects are outside class, cumulative, and build one system
 Lecture order serves the labs; project order serves the build. Neither constrains the
 other.
 
-The Studio runs in three formats: **greenfield design** most weeks; **peer mock
-interviews** twice (Weeks 6 and 10); and **system audit** twice (Weeks 4 and 11) — here
-is an existing system, find the three things that will hurt you. Most of you will
-inherit an AI system before you design one, and auditing is the skill nobody teaches.
+The Studio is a new design every week, of that week's kind of system.
 
 ## The project, in one paragraph
 
-You receive, in Week 1, a **working** support-ticket triage and resolution agent: a
-ticket simulator, an agent loop, tools exposed through a capability server, a
-deployment, a trace logger. It is deliberately naïve. Over four projects you replace its
-AI-specific parts with your own — the evaluation harness (P1), the release gate and
-telemetry (P2), the agent loop and orchestrator (P3), the hardening and operations
-(P4) — and by Week 13 you are running a system you built the parts of that matter.
-Each project ships with the reference solution for the previous one, so nobody builds
-on a broken base. Full specs, the scaffold contents, and the budgets: [projects.md](https://aise-stthomas.github.io/projects).
+Over three projects you build a support-ticket triage and resolution system. You measure
+one model call (P1), ship it as a service behind a public API (P2), and turn it into an
+agent that acts (P3). Each project ships with the reference solution for the previous one,
+so nobody builds on a broken base. Each project's own repository holds its specification.
 
 ---
 
@@ -143,7 +135,7 @@ a sample from a distribution, not an answer.
 - The design framework; course structure; the scaffold walkthrough
 
 **Design Studio:** *"Design a system that flags fraudulent transactions."* Scope only —
-no solution. **Keep your answer. You will be handed it back in Week 12.**
+no solution.
 
 **Lab:** *Feel the distribution.* Send one fixed input through the model 100 times and
 plot the spread. Then find the slice of the scaffold where it fails 30% of the time.
@@ -157,34 +149,28 @@ Zinkevich, *Rules of Machine Learning*.
 
 ---
 
-### Week 2 — Requirements, risk, and designing for mistakes
-**Framework: steps 1–2**
+### Week 2 — Requirements, and measuring AI systems
+**Framework: steps 1–3**
 
 *What's different:* You cannot specify "correct." You can only specify a rate, and then
-design for what happens on the remainder.
+you have to measure it.
 
+- What a model call receives: instructions, messages and roles, as one sequence
 - System goals vs model goals; why the accuracy number is not a requirement
 - Every requirement is a rate × slice × remainder policy × owner
-- Severity × frequency; the mistake catalog; FMEA and fault trees on AI components
-- The mitigation toolkit: guardrails, confidence gating, human-in-the-loop, undo,
-  graceful degradation, fallback chains, scoping the blast radius
-- **Your guardrail is also a model** — same error rate problem, same drift
-- **Automation bias — the failure mode of your favorite mitigation.** Human review
-  degrades precisely as the model improves. If you propose it, you own this problem.
-- Recourse, contestability, appeal paths as system features
-- Regulation as a design input: NIST AI RMF, EU AI Act risk tiers
-- The requirements conversation across roles: who decides the acceptable error rate
+- The evaluation harness: a golden set, slices, scorers, and a model as a judge
+- A measured rate is an estimate: intervals, and why zero failures is not a zero rate
+- The noise floor: telling a change from a wobble
 
-**Design Studio:** *"A résumé screener rejects a qualified candidate. Redesign the
-system so that outcome is survivable."*
+**Design Studio:** *A résumé screener rejected a qualified candidate. Write the
+requirements it should have had.*
 
-**Lab:** Hazard analysis on the scaffold; produce the mitigation table. (You will reuse
-it in P1's blind-spot register.)
+**Lab:** *Can you tell a change from a wobble?*
 
 **Reading:** Book Ch. 3–4 · Kaestner, *Machine Learning in Production*, Ch. 6 *Gathering Requirements*, Ch. 7 *Planning for Mistakes*, Ch. 27 *Safety*;
 NIST AI RMF core (skim).
 
-**Project:** Scaffold running end to end. **P1 assigned — Measure it.**
+**Project: P1 assigned — Measure it.**
 
 ---
 
@@ -259,7 +245,7 @@ Service*; Dean & Barroso, *The Tail at Scale*.
 
 **Design Studio:** *Design the delivery-time estimate.* **Lab:** *Score every account,
 nightly and at the request.* **Reading:** Book Ch. 6, 8 · Sambasivan et al., *Data
-Cascades*; Breck et al., *The ML Test Score*. **Project: P1 due. P2 assigned.**
+Cascades*; Breck et al., *The ML Test Score*. **Project: P1 due.**
 
 ---
 
@@ -283,7 +269,7 @@ Cascades*; Breck et al., *The ML Test Score*. **Project: P1 due. P2 assigned.**
 a chat turn and the triage step behind an API gateway, with a public URL and a Swagger
 page; call a classmate's. **Reading:** Book Ch. 10, 16, 28 · Covington, Adams & Sargin, *Deep Neural
 Networks for YouTube Recommendations*; Kohavi, Tang & Xu, *Trustworthy Online Controlled
-Experiments* (selected).
+Experiments* (selected). **Project: P2 assigned.**
 
 ---
 
@@ -319,8 +305,7 @@ Information Retrieval*, Ch. 1 and §6.2; Zheng et al., *Judging LLM-as-a-Judge*,
 **Full block.**
 
 - **0:00–1:15 — Checkpoint exam.** One design prompt, graded against the seven-step
-  rubric, half a page per step. Covers Weeks 1–6. Same format and rules as the final
-  (see Week 14 and Policies), so you meet the format once before it counts for real.
+  rubric, half a page per step. Covers Weeks 1–6. See Policies for the rules.
 - **1:15–1:30 — Break.**
 - **1:30–3:00 — Project clinic.** Structured, not free work time:
   - P2 reference walkthrough and the three most common failures from grading (20 min).
@@ -358,107 +343,66 @@ read as a wire format.
 
 ---
 
-### Week 9 — How you build an agentic chatbot, part 2: state and orchestration
-*The same agent across process death, with a human in the loop and a budget.*
+### Week 9 — How you build an agentic chatbot, part 2: tool servers, long runs, and a coding agent
+*An agent whose tools belong to other teams, whose work is too big for one context, and whose runs outlast the process they started in.*
 
-- **How it is built:** the orchestrator: what it owns (state, routing, dispatch,
-  budgets, retries, checkpoints, resume, pause for a human); durable execution across
-  function invocations; idempotency keys on consequential actions; the approval gate as
-  a row in a table; delegation and multi-agent as the same loop with a boundary.
-  *Introduced: the orchestrator, the state table, the approval gate.*
-- **How its data is handled:** memory as data with a write path controlled by a model;
-  context engineering: what enters the context, what is summarized, what is dropped;
-  retention of traces. *Introduced: memory and context as datasets.*
-- **How it is measured:** evaluating multi-step runs: exactly-once actions under
-  injected failures; cost and steps per task against a budget; where a run went wrong.
-  *Introduced: fault injection on a run.*
+- **How it is built:** designing a set of tools; workers, where one loop is a tool of
+  another; a plan the run writes down; saving a run after every step; idempotency keys on
+  actions that must happen once; a person's approval as a row in a table; the Model
+  Context Protocol; then a coding agent built from scratch, with its tools, permissions,
+  hooks, sandbox and project file. *Introduced: tool servers, workers, durable runs.*
+- **How its data is handled:** what enters each context, what is summarized and what is
+  dropped; the tables of a larger agent. *Introduced: context as a budget.*
 
-**Design Studio:** *Design the agent that survives a kill.* **Lab:** *Kill and compact.*
-**Reading:** Book Ch. 18, 19, 22, 24, 26.
+**Design Studio:** *Design the expense audit agent.* **Lab:** *Build a coding agent.*
+**Reading:** Book Ch. 18, 19, 22, 24, 26 · Anthropic, *How we built our multi-agent
+research system*; the Model Context Protocol specification, the tools page.
 
 ---
 
-### Week 10 — The agentic chatbot with a second vendor: the integration and trust layer
-*A capability server you did not write appears. Discovery, description, invocation, contract, authorization, session.*
+### Week 10 — How you measure an agent
+*One coding agent, and everything you would need to know before trusting it.*
 
-- **How it is built:** the six integration problems and the current protocols as
-  instances (MCP, A2A); why RPC rather than REST; the contract and its versioning;
-  three-party authorization and why credentials never enter the context; scoped tokens.
-  *Introduced: the protocol layer, scoped tokens.*
-- **How its data is handled:** tool descriptions and results as untrusted data; what
-  from a vendor's response may enter the context; provenance on every appended
-  message. *Introduced: data trust boundaries.*
-- **How it is measured:** contract tests against a capability server; agreement
-  between the agent's actions and a reviewer on sampled runs; labelling agent outputs.
-  *Introduced: labelling trajectories.*
+- **Correctness:** success read from the state a run leaves behind; a sandbox that keeps
+  the answers out of reach; violations, reported in their own column.
+- **Reliability:** can it do this once, or every time: pass@k and pass^k.
+- **The path and its cost:** steps, tokens and cost per task; checks on the path.
+- **Change:** comparing a new prompt or model, task by task; when the mix of tool calls
+  shifts; replay.
+- **Robustness and production:** faults injected on purpose; signals when there is no
+  answer key; runs labelled by people.
 
-**Design Studio:** peer mock interviews on the full agent design. **Lab:** *Scoped
-token.* **Reading:** Book Ch. 25, 27 · the capability-protocol specification the scaffold
-uses, read as a primary source.
+**Design Studio:** *Measure the build-fixing agent.* **Lab:** *Measure the coding agent.*
+**Reading:** Cursor, *Reward hacking is swamping model intelligence gains*; Yao et al.,
+*τ-bench*.
 
 ---
 
-### Week 11 — The agentic chatbot under attack: security and safety
-*The second vendor's response contains instructions. What does the system do, and what can it be made to do?*
+### Week 11 — AI safety, and agents beyond chatbots
+*How AI systems cause harm, how we find it first, and what else agents are used for.*
 
-- **How it is built:** the threat model for a system that reads untrusted text and
-  takes actions; containment: least privilege, blast radius, the approval gate at the
-  moment of consequence, the kill switch; where guardrails sit and why a guardrail is
-  also a model. *Introduced: containment.*
-- **How its data is handled:** safety eval sets and red-team cases as datasets;
-  injection corpora; what the trace must keep for an incident and what it must not.
-  *Introduced: adversarial datasets.*
-- **How it is measured:** attack success rate per attack class, with its interval;
-  containment measured as what an attack could reach, not whether it was caught.
-  *Introduced: red-team measurement.*
+- **Ways harm happens:** mistakes, harmful advice, privacy leaks, misuse and attacks, with
+  a real case of each.
+- **Red teaming:** trying to make your own system cause harm, by hand and with agents that
+  attack agents; why finding nothing is not proof.
+- **Prompt injection, in depth:** instructions and data share one channel; three real
+  examples (EchoLeak, Comet, Cline); defending with better prompts, detection, a smaller
+  blast radius, a person's approval, and testing; attack success rate with its interval.
+- **Document intelligence:** a system that reads invoices and pays them: extraction,
+  checks in code, choosing a threshold, and the share handled with no person.
 
-**Design Studio:** system audit of the Week 10 designs. **Lab:** *Red team.* **Reading:**
-Book Ch. 32, 33 · Willison, prompt injection and the lethal trifecta; OWASP Top 10 for
-LLM Applications. **Project: P3 due. P4 assigned.**
-
----
-
-### Week 12 — Operating a live AI system
-*Any of the above, in production for a year: the world moved, the vendor changed the model, and the pager went off.*
-
-- **How it is built:** alarms on cost, errors and quality; the vendor drift canary;
-  SLOs with quality as a dimension; the improvement loop as a DAG (retraining,
-  re-indexing, backfills); game day. *Introduced: alarms, SLOs, the canary.*
-- **How its data is handled:** data over time: drift in inputs, labels and outputs;
-  versioning datasets as they grow; retention and deletion. *Introduced: drift
-  detection.*
-- **How it is measured:** monitoring as continuous evaluation; the noise floor in
-  production; incident review for a stochastic actor. *Introduced: production
-  monitoring.*
-
-**Design Studio:** the Week 1 envelope returns: redesign the fraud system with
-everything since. **Lab:** *Game day.* **Reading:** Book Ch. 29, 30, 31 · Google SRE
-Book, *Monitoring Distributed Systems*.
+**Design Studio:** *Design the insurance claims system*, and
+[review questions for the final](lectures/week-11/final-review.pdf).
+**Lab:** *Red team the coding agent.* **Reading:** Book Ch. 32, 33 · Willison, *The lethal
+trifecta*; Reddy & Gujral, *EchoLeak*; Brave on prompt injection in Comet.
+**Project: P3 due.**
 
 ---
 
-### Week 13 — To be announced
+### Week 12 — Final exam
 
-**Project: P4 due. Repository tagged.**
-
----
-
-### Week 14 — Demos and final
-**Full block, hybrid.**
-
-- **0:00–1:30 — Demos and defense.** Six minutes per pair, live for both halves: one
-  ticket end to end off the frozen tag, one trace walked through, then three minutes of
-  instructor questions on a design decision and the postmortem. No new work; the demo is
-  the P4 submission. (Optional recorded backup submitted with P4, for connectivity.)
-- **1:30–1:45 — Break.**
-- **1:45 — Final opens.** Take-home, timed: two-hour window from open. One design prompt
-  with numbers (QPS, latency budget, daily cost budget, an error rate someone must own),
-  seven steps, half a page each; plus one audit question on a bespoke artifact. A short
-  low-weight set of reasoning questions may precede it. Target: 90 real minutes.
-  *Exam design to be finalized separately.*
-
-> If the class exceeds ~14 pairs, demos shorten to five minutes or the defense moves
-> into the P4 writeup. No lab is sacrificed for demos.
+Covers the whole course. The
+[review questions](lectures/week-11/final-review.pdf) are practice for it.
 
 ---
 
@@ -467,25 +411,26 @@ Book, *Monitoring Distributed Systems*.
 | Component | Weight | Notes |
 |---|---|---|
 | Weekly homework | 10% | 10 multiple-choice questions, ~20 minutes, assigned after each block and due before the next: applied questions on the studio scenario plus 2–3 that can only be answered by having done the lab. Deliberately quick; you get the full week because you have lives. Lowest score dropped. |
-| Projects (4) | 40% | 10 each. Pairs. See [projects.md](https://aise-stthomas.github.io/projects). |
+| Projects (3) | 40% | Shared by the three projects. Pairs. |
 | Checkpoint exam | 20% | Week 7, in the block. |
-| Final exam | 15% | Week 14, take-home timed window. |
-| Demo and defense | 15% | Week 14, live. The one assessment nobody can game. |
+| Final exam | 15% | Week 12. |
+| To be announced | 15% | Was the demo and defense. |
+
+The fourth project and the demo and defense are cancelled. The three projects share the
+40%. How the demo's 15% is reassigned will be announced.
 
 Labs and studios are not graded directly — there is no TA, and grading them would be
 theater. The weekly homework verifies both.
 
 ### Projects, briefly
 
-Full specs in [projects.md](https://aise-stthomas.github.io/projects). Each project: what you replace in the scaffold, a one-page
-design doc for what you built, an hour target, and a quota budget.
+The full specification is in each project's own repository.
 
-| Project | Assigned | Due | You replace / add | Hours |
+| Project | Assigned | Due | What you build | Hours |
 |---|---|---|---|---|
 | **P1 — Measure it** | Wk 2 | Wk 4 | Eval harness: golden set, slices, noise floor, validated judge, blind-spot register | ~12 |
-| **P2 — Ship it** | Wk 4 | Wk 7 | Eval gate in CI (replay fixtures + live smoke), canary with kill switch, cost model, telemetry | ~12 |
-| **P3 — Make it act** | Wk 8 | Wk 11 | Your agent loop and orchestrator: discovery and dispatch over the capability server, budgets, checkpoint/resume across invocations, approval gate, scoped token | ~12 |
-| **P4 — Break it, run it** | Wk 11 | Wk 13 | Hardening after the red team, SLOs, tracing, game-day postmortem | ~12 |
+| **P2 — Ship it** | Wk 5 | Wk 7 | The triage service behind a public API, every inference in a DynamoDB table, and your harness run against the live service on three datasets | ~12 |
+| **P3 — Make it act** | Wk 8 | Wk 11 | A refund agent on its own tool servers: the payments server, the agent loop, and the orchestrator that keeps its runs | ~12 |
 
 **The reference-solution rule.** Each project ships with the instructor's solution to
 the previous one. If yours is shaky, build on the reference. Nobody cascades.
@@ -520,8 +465,7 @@ missed one.
 two exams. The course does not run a detection apparatus; obvious cases will be
 treated as academic dishonesty, and beyond that the exams are designed so that a
 generic answer scores as a generic answer. For any project you must be able to explain
-any line of your submission in a five-minute live walkthrough; the Week 14 defense is
-that walkthrough. P3 additionally prohibits agent *frameworks* — not AI assistance —
+any line of your submission in a five-minute live walkthrough. P3 additionally prohibits agent *frameworks* — not AI assistance —
 because the point is the mechanism.
 
 **Collaboration.** Labs: collaborate freely. Exams: individual. Pairs do not share code
