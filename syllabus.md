@@ -318,7 +318,7 @@ Information Retrieval*, Ch. 1 and §6.2; Zheng et al., *Judging LLM-as-a-Judge*,
   - Pair reviews with the instructor, priority to pairs flagged in P2 grading
     (remaining time; others get theirs in Week 8's lab hour).
 
-**Project: P2 due. P3 assigned.**
+**Project: P2 due.**
 
 ---
 
@@ -339,7 +339,7 @@ Information Retrieval*, Ch. 1 and §6.2; Zheng et al., *Judging LLM-as-a-Judge*,
 
 **Design Studio:** *Design the refund agent.* **Lab:** *Trace the loop.* **Reading:**
 Book Ch. 20, 21, 23 · Anthropic, *Building Effective Agents*; a provider's tool-use API,
-read as a wire format.
+read as a wire format. **Project: P3 assigned.**
 
 ---
 
